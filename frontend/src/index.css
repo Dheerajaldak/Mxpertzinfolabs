@@ -543,7 +543,8 @@ a { text-decoration: none; }
 
 /* Dark theme background */
 [data-theme="dark"] .dash-wrap {
-  background: #08080c;
+  background: radial-gradient(circle at 10% 20%, rgba(37,99,235,0.06) 0%, #08080c 50%),
+              radial-gradient(circle at 90% 80%, rgba(124,58,237,0.04) 0%, #08080c 50%);
 }
 
 /* Light theme background */
@@ -700,47 +701,27 @@ a { text-decoration: none; }
   border-radius:var(--r-lg);
   padding:20px 18px;
   display:flex; align-items:center; gap:14px;
-  transition:all .22s var(--ease);
+  transition:all .2s var(--ease);
   box-shadow:var(--shadow-sm);
   animation:fadeUp .5s var(--ease) both;
-  position:relative; overflow:hidden;
 }
-/* Glowing top border stripe per accent */
-.stat-card::before {
-  content:''; position:absolute; top:0; left:0; right:0;
-  height:3px; opacity:.75;
-}
-.stat-card.blue::before   { background:linear-gradient(90deg, var(--primary), transparent 80%); }
-.stat-card.teal::before   { background:linear-gradient(90deg, var(--teal),    transparent 80%); }
-.stat-card.red::before    { background:linear-gradient(90deg, var(--danger),   transparent 80%); }
-.stat-card.violet::before { background:linear-gradient(90deg, var(--violet),   transparent 80%); }
-.stat-card.emerald::before{ background:linear-gradient(90deg, var(--emerald),  transparent 80%); }
-/* Subtle inner glow radial */
-.stat-card::after {
-  content:''; position:absolute; top:-30px; left:-20px;
-  width:110px; height:110px; border-radius:50%; opacity:.18; pointer-events:none;
-}
-.stat-card.blue::after    { background:radial-gradient(circle, var(--primary) 0%, transparent 70%); }
-.stat-card.teal::after    { background:radial-gradient(circle, var(--teal)    0%, transparent 70%); }
-.stat-card.red::after     { background:radial-gradient(circle, var(--danger)   0%, transparent 70%); }
-.stat-card.violet::after  { background:radial-gradient(circle, var(--violet)   0%, transparent 70%); }
-.stat-card.emerald::after { background:radial-gradient(circle, var(--emerald)  0%, transparent 70%); }
 
-.stat-card:hover { transform:translateY(-4px); box-shadow:var(--shadow); border-color:var(--border-hover); }
+.stat-card:hover {
+  transform:translateY(-2px);
+  border-color:var(--border-focus);
+  box-shadow:var(--shadow);
+}
 
 .stat-ico {
-  width:48px; height:48px; border-radius:13px; flex-shrink:0;
+  width:44px; height:44px; border-radius:var(--r-md); flex-shrink:0;
   display:flex; align-items:center; justify-content:center;
-  position:relative; z-index:1;
+  background:var(--bg-hover);
+  color:var(--primary);
+  border:1px solid var(--border);
 }
-.stat-ico.blue    { background:rgba(14,165,233,.16);  color:var(--primary-light); box-shadow:0 4px 14px rgba(14,165,233,.2); }
-.stat-ico.teal    { background:rgba(20,184,166,.16);  color:var(--teal);          box-shadow:0 4px 14px rgba(20,184,166,.2); }
-.stat-ico.red     { background:rgba(239,68,68,.16);   color:#f87171;              box-shadow:0 4px 14px rgba(239,68,68,.2); }
-.stat-ico.violet  { background:rgba(139,92,246,.16);  color:var(--violet);        box-shadow:0 4px 14px rgba(139,92,246,.2); }
-.stat-ico.emerald { background:rgba(16,185,129,.16);  color:var(--emerald);       box-shadow:0 4px 14px rgba(16,185,129,.2); }
 
 .stat-info { position:relative; z-index:1; }
-.stat-num  { font-size:28px; font-weight:800; color:var(--text-1); line-height:1; }
+.stat-num  { font-size:26px; font-weight:800; color:var(--text-1); line-height:1; }
 .stat-lbl  { font-size:12px; color:var(--text-3); font-weight:500; margin-top:4px; }
 
 /* ── Glass card ── */
