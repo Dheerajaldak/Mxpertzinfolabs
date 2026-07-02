@@ -222,41 +222,58 @@ a { text-decoration: none; }
    LOGIN PAGE
    ============================================================ */
 .login-page {
-  position:fixed; inset:0;
-  display:flex; align-items:center; justify-content:center;
-  overflow:hidden;
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .login-bg {
-  position:absolute; inset:0;
-  background-image:url('/hospital_bg.png');
-  background-size:cover; background-position:center;
-  z-index:0;
+  position: fixed;
+  inset: 0;
+  background-image: url('/hospital_bg.png');
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
 }
 [data-theme="dark"] .login-bg::after {
-  content:'';
-  position:absolute; inset:0;
-  background:linear-gradient(135deg,rgba(4,13,26,.93) 0%,rgba(4,13,26,.76) 50%,rgba(7,16,40,.92) 100%);
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(4,13,26,.93) 0%, rgba(4,13,26,.76) 50%, rgba(7,16,40,.92) 100%);
 }
 [data-theme="light"] .login-bg::after {
-  content:'';
-  position:absolute; inset:0;
-  background:linear-gradient(135deg,rgba(240,246,255,.88) 0%,rgba(224,242,255,.72) 50%,rgba(230,240,255,.88) 100%);
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(240,246,255,.88) 0%, rgba(224,242,255,.72) 50%, rgba(230,240,255,.88) 100%);
 }
 
 .login-orb-1 {
-  position:absolute; top:15%; left:8%;
-  width:320px; height:320px; border-radius:50%;
-  background:radial-gradient(circle,rgba(14,165,233,.13) 0%,transparent 70%);
+  position: fixed;
+  top: 15%;
+  left: 8%;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(14,165,233,.13) 0%, transparent 70%);
   animation: orb 6s ease-in-out infinite;
-  pointer-events:none; z-index:1;
+  pointer-events: none;
+  z-index: 1;
 }
 .login-orb-2 {
-  position:absolute; bottom:10%; right:6%;
-  width:260px; height:260px; border-radius:50%;
-  background:radial-gradient(circle,rgba(139,92,246,.11) 0%,transparent 70%);
+  position: fixed;
+  bottom: 10%;
+  right: 6%;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139,92,246,.11) 0%, transparent 70%);
   animation: orb 8s ease-in-out infinite reverse;
-  pointer-events:none; z-index:1;
+  pointer-events: none;
+  z-index: 1;
 }
 
 /* Inner wrapper */
